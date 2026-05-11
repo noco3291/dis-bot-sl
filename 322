@@ -1,0 +1,70 @@
+import discord
+import random
+
+TOKEN = "DISCORD_TOKEN"
+
+intents = discord.Intents.default()
+intents.message_content = True
+
+client = discord.Client(intents=intents)
+
+phrases = [
+    "ты легенда 😎",
+    "что за brainrot 💀",
+    "чел словил sigma moment",
+    "это pure aura farming",
+    "unc реально выдал",
+    "italian brainrot detected 🍝",
+    "skibidi режим активирован",
+    "это уже немного AZOV бро",
+    "братан в режиме sigma",
+    "67 moment",
+    "даже даня 500 после этой хуйни",
+    "это пизда",
+     "круто 😎",
+    "ебать ти далбаеп 💀",
+    "это по атбасаровски 🔥",
+    "гойда брат",
+    "ZZZZ ZOV ZOV ZOV",
+    "лягушка пидор 🐸",
+   " в советском союзе такого не было",
+   "ебал тя бича",
+   "овод легенда",
+   " кто нибудь позовите TUZAKA!!🆘",
+    "мозг официально сгнил",
+    "gigachad move",
+    "это было ultra cringe",
+    "sigma edit incoming",
+    "братан поймал +1000 aura",
+    "легендарный brainrot clip",
+    "чел живет в 2029",
+    "бот словил mental damage",
+    "what the sigma 😭",
+    "это уже not clocking to you",
+    "чел ультанул",
+    "goofy ahh moment",
+    "это войдет в great meme reset",
+    "чат превратился в TikTok comments",
+    "sigma patrol одобряет",
+    "это было слишком skibidi",
+    "ого",
+    "unc не вывез",
+]
+
+
+@client.event
+async def on_ready():
+    print(f"Бот запущен как {client.user}")
+
+@client.event
+async def on_message(message):
+
+    # чтобы бот не отвечал сам себе
+    if message.author == client.user:
+        return
+
+    # случайный шанс ответа
+    if random.randint(1, 5) != 5:
+        await message.channel.send(random.choice(phrases))
+
+client.run(TOKEN)
