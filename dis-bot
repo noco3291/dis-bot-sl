@@ -1,0 +1,85 @@
+import os
+import random
+import discord
+from dotenv import load_dotenv
+
+# Загружаем переменные из .env
+load_dotenv()
+
+TOKEN = os.getenv("DISCORD_TOKEN")
+
+VOICE_CHANNEL_ID = 1483490424256729240
+PING_USER_ID = 854767825905647676
+TEXT_CHANNEL_ID = 1503312223697768528
+
+# Настройка intents
+intents = discord.Intents.default()
+intents.message_content = True
+intents.voice_states = True
+intents.guilds = True
+
+client = discord.Client(intents=intents)
+
+# Мемные фразы
+phrases = [
+    "ты легенда 😎",
+    "что за brainrot 💀",
+    "чел словил sigma moment",
+    "это pure aura farming",
+    "unc реально выдал",
+    "italian brainrot detected 🍝",
+    "skibidi режим активирован",
+    "братан в режиме sigma",
+    "67 moment",
+    "круто 😎",
+    "гойда брат",
+    "мозг официально сгнил",
+    "gigachad move",
+    "это было ultra cringe",
+    "sigma edit incoming",
+    "братан поймал +1000 aura",
+    "легендарный brainrot clip",
+    "чел живет в 2029",
+    "бот словил mental damage",
+    "what the sigma 😭",
+    "чел ультанул",
+    "goofy ahh moment",
+    "чат превратился в TikTok comments",
+    "sigma patrol одобряет",
+    "это было слишком skibidi",
+    "ого",
+    "unc не вывез",
+]
+
+@client.event
+async def on_ready():
+    print(f"✅ Бот запущен как {client.user}")
+
+# Ответы на сообщения
+@client.event
+async def on_message(message):
+
+    # Бот не отвечает сам себе
+    if message.author == client.user:
+        return
+
+    # 20% шанс ответа
+    if random.randint(1, 5) != 5:
+        await message.channel.send(random.choice(phrases))
+
+# Уведомление о входе в войс
+@client.event
+async def on_voice_state_update(member, before, after):
+
+    # Пользователь зашел в нужный канал
+    if after.channel and after.channel.id == VOICE_CHANNEL_ID:
+
+        channel = client.get_channel(TEXT_CHANNEL_ID)
+
+        if channel:
+            await channel.send(
+                f"<@{PING_USER_ID}> {member.name} зашел в войс 👀"
+            )
+
+# Запуск бота
+client.run(TOKEN)
